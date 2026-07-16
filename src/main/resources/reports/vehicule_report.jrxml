@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              name="vehicule_report" pageWidth="595" pageHeight="842" columnWidth="535"
+              leftMargin="30" rightMargin="30" topMargin="30" bottomMargin="30">
+
+    <parameter name="cheminImageTrajet" class="java.lang.String"/>
+    <parameter name="dateGeneration" class="java.lang.String"/>
+    <field name="idVehicule" class="java.lang.String"/>
+    <field name="distanceKm" class="java.lang.Double"/>
+    <field name="co2Kg" class="java.lang.Double"/>
+    <field name="typeCarburant" class="java.lang.String"/>
+    <field name="vitesseMoyenneKmh" class="java.lang.Double"/>
+    <field name="recommandationIA" class="java.lang.String"/>
+
+    <title>
+        <band height="90">
+            <!-- Bandeau titre -->
+            <rectangle>
+                <reportElement x="0" y="0" width="535" height="70" backcolor="#075be6" mode="Opaque"/>
+                <graphicElement><pen lineWidth="0.0"/></graphicElement>
+            </rectangle>
+            <staticText>
+                <reportElement x="20" y="12" width="400" height="26" forecolor="#FFFFFF"/>
+                <textElement><font size="18" isBold="true"/></textElement>
+                <text><![CDATA[Rapport d'empreinte carbone]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="20" y="40" width="300" height="20" forecolor="#FFFFFF"/>
+                <textElement><font size="12"/></textElement>
+                <textFieldExpression><![CDATA["Véhicule " + $F{idVehicule}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="350" y="40" width="165" height="20" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Right"><font size="10"/></textElement>
+                <textFieldExpression><![CDATA["Généré le " + $P{dateGeneration}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <detail>
+        <band height="600">
+
+            <!-- Carte 1 : Distance -->
+            <rectangle>
+                <reportElement x="0" y="15" width="170" height="70" backcolor="#EFF6FF" mode="Opaque"/>
+                <graphicElement><pen lineColor="#DBEAFE"/></graphicElement>
+            </rectangle>
+            <staticText>
+                <reportElement x="12" y="22" width="150" height="14" forecolor="#64748B"/>
+                <textElement><font size="9"/></textElement>
+                <text><![CDATA[DISTANCE]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="12" y="38" width="150" height="30" forecolor="#1E3A8A"/>
+                <textElement><font size="20" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[String.format("%.1f km", $F{distanceKm})]]></textFieldExpression>
+            </textField>
+
+            <!-- Carte 2 : CO2 -->
+            <rectangle>
+                <reportElement x="182" y="15" width="170" height="70" backcolor="#FEF2F2" mode="Opaque"/>
+                <graphicElement><pen lineColor="#FECACA"/></graphicElement>
+            </rectangle>
+            <staticText>
+                <reportElement x="194" y="22" width="150" height="14" forecolor="#64748B"/>
+                <textElement><font size="9"/></textElement>
+                <text><![CDATA[CO2 ÉMIS]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="194" y="38" width="150" height="30" forecolor="#B91C1C"/>
+                <textElement><font size="20" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[String.format("%.2f kg", $F{co2Kg})]]></textFieldExpression>
+            </textField>
+
+            <rectangle>
+                <reportElement x="364" y="15" width="171" height="70" backcolor="#F0FDF4" mode="Opaque"/>
+                <graphicElement><pen lineColor="#BBF7D0"/></graphicElement>
+            </rectangle>
+            <staticText>
+                <reportElement x="376" y="22" width="150" height="14" forecolor="#64748B"/>
+                <textElement><font size="9"/></textElement>
+                <text><![CDATA[VITESSE MOYENNE]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="376" y="38" width="150" height="30" forecolor="#15803D"/>
+                <textElement><font size="20" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[String.format("%.1f km/h", $F{vitesseMoyenneKmh})]]></textFieldExpression>
+            </textField>
+
+
+            <!-- Type de carburant -->
+            <textField>
+                <reportElement x="0" y="95" width="535" height="18" forecolor="#334155"/>
+                <textElement><font size="10" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA["Type de carburant : " + $F{typeCarburant}]]></textFieldExpression>
+            </textField>
+
+            <!-- Titre section trajet -->
+            <staticText>
+                <reportElement x="0" y="125" width="535" height="20" forecolor="#1E293B"/>
+                <textElement><font size="16" isBold="true"/></textElement>
+                <text><![CDATA[Trajet du véhicule]]></text>
+            </staticText>
+
+            <!-- Image du trajet -->
+            <image>
+                <reportElement x="0" y="150" width="535" height="290"/>
+                <imageExpression><![CDATA[$P{cheminImageTrajet}]]></imageExpression>
+            </image>
+
+            <!-- Titre section recommandations -->
+            <staticText>
+                <reportElement x="0" y="455" width="535" height="20" forecolor="#1E293B"/>
+                <textElement><font size="16" isBold="true"/></textElement>
+                <text><![CDATA[Analyse et recommandations IA]]></text>
+            </staticText>
+
+            <!-- Bloc recommandation stylé -->
+            <rectangle>
+                <reportElement x="0" y="480" width="535" height="110" backcolor="#FFFBEB" mode="Opaque"/>
+                <graphicElement><pen lineColor="#FDE68A"/></graphicElement>
+            </rectangle>
+            <textField textAdjust="StretchHeight">
+                <reportElement x="15" y="492" width="505" height="100" forecolor="#78350F"/>
+                <textElement><font size="10"/></textElement>
+                <textFieldExpression><![CDATA[$F{recommandationIA}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </detail>
+
+    <pageFooter>
+        <band height="20">
+            <line>
+                <reportElement x="0" y="0" width="535" height="1" forecolor="#E2E8F0"/>
+            </line>
+            <staticText>
+                <reportElement x="0" y="4" width="535" height="14" forecolor="#94A3B8"/>
+                <textElement textAlignment="Center"><font size="8"/></textElement>
+                <text><![CDATA[Dashboard Empreinte Carbone - Rapport généré automatiquement]]></text>
+            </staticText>
+        </band>
+    </pageFooter>
+
+</jasperReport>
